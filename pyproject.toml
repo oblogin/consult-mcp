@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "consult-mcp"
+version = "0.10.1"
+description = "MCP server orchestrating CLI-based AI assistants (Claude/Codex/Gemini) for consult, parallel fan-out, and persona-driven prompting."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "consult-mcp contributors" },
+]
+keywords = ["mcp", "llm", "cli", "orchestration", "claude", "codex", "gemini"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+consult-mcp = "consult_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/oblogin/consult-mcp"
+Issues = "https://github.com/oblogin/consult-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/consult_mcp"]
+# Note: conf/*.json and personas/*.md are picked up automatically by hatchling
+# as part of the consult_mcp package (added in B-03 and C-02).
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/consult_mcp",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line too long (formatter handles it)
+    "B008",  # function calls in defaults (FastMCP pattern)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = ["B011"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "smoke: real CLI smoke tests (require claude/codex/gemini in PATH)",
+    "slow: long-running tests (debate, council)",
+]
+testpaths = ["tests"]

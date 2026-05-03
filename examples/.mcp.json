@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "consult": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oblogin/consult-mcp.git",
+        "consult-mcp"
+      ]
+    }
+  }
+}

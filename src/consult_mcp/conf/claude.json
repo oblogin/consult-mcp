@@ -1,0 +1,8 @@
+{
+  "name": "claude",
+  "command": ["claude"],
+  "internal_args": ["--print", "--model", "opus", "--effort", "high"],
+  "mutation_args": ["--permission-mode", "acceptEdits"],
+  "timeout_seconds": 120,
+  "agent_class": "consult_mcp.agents.claude.ClaudeAgent"
+}

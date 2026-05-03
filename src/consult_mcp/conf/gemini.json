@@ -1,0 +1,8 @@
+{
+  "name": "gemini",
+  "command": ["gemini"],
+  "internal_args": ["--skip-trust", "-m", "gemini-3.1-pro-preview", "-p", ""],
+  "mutation_args": ["--yolo"],
+  "timeout_seconds": 120,
+  "agent_class": "consult_mcp.agents.gemini.GeminiAgent"
+}

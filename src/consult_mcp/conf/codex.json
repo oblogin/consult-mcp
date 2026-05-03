@@ -1,0 +1,8 @@
+{
+  "name": "codex",
+  "command": ["codex"],
+  "internal_args": ["exec", "-c", "model_reasoning_effort=high", "--json", "-m", "gpt-5.5", "-"],
+  "mutation_args": ["--dangerously-bypass-approvals-and-sandbox"],
+  "timeout_seconds": 120,
+  "agent_class": "consult_mcp.agents.codex.CodexAgent"
+}
